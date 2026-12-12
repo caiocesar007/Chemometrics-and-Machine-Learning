@@ -1,83 +1,176 @@
-# Apêndice — Resultados quimiométricos do modelo de classificação de óleos
+# Apresentação do artigo
 
-## Tabela S1. Desempenho geral de classificação sob a representação bruta (original)
+## Uma Estrutura Quimiométrica Baseada em Aprendizado de Máquina para a Classificação de Óleos Vegetais a partir de Perfis de Ácidos Graxos
 
-| Representação | Modelo | Esquema | Bal. Accuracy | MCC | AUC-ROC | AUC-PR | F1-Macro | Kappa |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| bruto | Extra Trees | Random (Repeated CV) | 0.8190 | 0.6036 | 0.9140 | 0.7228 | 0.7996 | 0.6000 |
-| bruto | Random Forest | Random (Repeated CV) | 0.8188 | 0.6864 | 0.9404 | 0.7889 | 0.8404 | 0.6815 |
-| bruto | Gradient Boosting | Random (Repeated CV) | 0.7900 | 0.6379 | 0.8781 | 0.7287 | 0.8140 | 0.6293 |
-| bruto | LogReg | Random (Repeated CV) | 0.7856 | 0.5150 | 0.8635 | 0.6581 | 0.7510 | 0.5055 |
-| bruto | LDA | Random (Repeated CV) | 0.7792 | 0.5847 | 0.8779 | 0.6782 | 0.7910 | 0.5825 |
-| bruto | MLP (comparador) | Random (Repeated CV) | 0.7399 | 0.5137 | 0.8219 | 0.5953 | 0.7547 | 0.5103 |
-| bruto | kNN | Random (Repeated CV) | 0.6759 | 0.4318 | 0.7483 | 0.4595 | 0.7032 | 0.4129 |
-| bruto | SVM RBF | Random (Repeated CV) | 0.6634 | 0.3858 | 0.8399 | 0.6073 | 0.6822 | 0.3712 |
-| bruto | SVM linear | Random (Repeated CV) | 0.5908 | 0.2942 | 0.8011 | 0.5349 | 0.6081 | 0.2435 |
-| bruto | Dummy (maioria) | Random (Repeated CV) | 0.5000 | 0.0000 | 0.4715 | 0.1768 | 0.4486 | 0.0000 |
-| bruto | Extra Trees | LOSO | 0.8383 | 0.6766 | 0.9410 | 0.7382 | 0.8383 | 0.6766 |
-| bruto | Gradient Boosting | LOSO | 0.8361 | 0.7605 | 0.9036 | 0.7819 | 0.8735 | 0.7481 |
-| bruto | Random Forest | LOSO | 0.8037 | 0.6873 | 0.9417 | 0.7741 | 0.8373 | 0.6761 |
-| bruto | LDA | LOSO | 0.7594 | 0.5553 | 0.8605 | 0.6445 | 0.7758 | 0.5523 |
-| bruto | LogReg | LOSO | 0.7578 | 0.4549 | 0.8434 | 0.5512 | 0.7193 | 0.4435 |
-| bruto | SVM RBF | LOSO | 0.7188 | 0.5287 | 0.8307 | 0.5874 | 0.7528 | 0.5100 |
-| bruto | MLP (comparador) | LOSO | 0.6925 | 0.4831 | 0.8675 | 0.6104 | 0.7264 | 0.4595 |
-| bruto | kNN | LOSO | 0.6804 | 0.4212 | 0.7819 | 0.4663 | 0.7035 | 0.4108 |
-| bruto | SVM linear | LOSO | 0.5992 | 0.3579 | 0.8523 | 0.5700 | 0.6222 | 0.2772 |
-| bruto | Dummy (maioria) | LOSO | 0.5000 | 0.0000 | 0.0000 | 0.1515 | 0.4486 | 0.0000 |
-| bruto | Random Forest | LOFO | 0.8240 | 0.6938 | 0.9423 | 0.8316 | 0.8448 | 0.6901 |
-| bruto | Gradient Boosting | LOFO | 0.7917 | 0.6245 | 0.9287 | 0.7664 | 0.8103 | 0.6212 |
-| bruto | LogReg | LOFO | 0.7781 | 0.4800 | 0.8507 | 0.5967 | 0.7276 | 0.4623 |
-| bruto | Extra Trees | LOFO | 0.7533 | 0.5293 | 0.8706 | 0.6779 | 0.7639 | 0.5281 |
-| bruto | MLP (comparador) | LOFO | 0.7391 | 0.5409 | 0.8431 | 0.6066 | 0.7650 | 0.5321 |
-| bruto | LDA | LOFO | 0.7330 | 0.5123 | 0.8329 | 0.5983 | 0.7529 | 0.5072 |
-| bruto | SVM linear | LOFO | 0.6722 | 0.4726 | 0.7372 | 0.4850 | 0.7102 | 0.4320 |
-| bruto | kNN | LOFO | 0.6195 | 0.3681 | 0.7070 | 0.4204 | 0.6474 | 0.3160 |
-| bruto | SVM RBF | LOFO | 0.5346 | 0.1246 | 0.7920 | 0.4620 | 0.5278 | 0.0965 |
-| bruto | Dummy (maioria) | LOFO | 0.5000 | 0.0000 | 0.0523 | 0.1251 | 0.4486 | 0.0000 |
+**Título em inglês:** *A Machine Learning-Based Chemometric Framework for the Classification of Vegetable Oils Using Fatty Acid Profiles*  
+**Autor:** Caio César Ferreira Florindo
 
-## Tabela S2. Desempenho geral de classificação sob a representação composicional CLR
+## Resumo do estudo
 
-| Representação | Modelo | Esquema | Bal. Accuracy | MCC | AUC-ROC | AUC-PR | F1-Macro | Kappa |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| CLR | LogReg | Random (Repeated CV) | 0.8420 | 0.6521 | 0.9192 | 0.7891 | 0.8247 | 0.6498 |
-| CLR | MLP (comparador) | Random (Repeated CV) | 0.8410 | 0.7242 | 0.9484 | 0.8193 | 0.8602 | 0.7207 |
-| CLR | Extra Trees | Random (Repeated CV) | 0.8350 | 0.6939 | 0.9504 | 0.8439 | 0.8462 | 0.6926 |
-| CLR | Random Forest | Random (Repeated CV) | 0.8240 | 0.6943 | 0.9342 | 0.8506 | 0.8449 | 0.6903 |
-| CLR | LDA | Random (Repeated CV) | 0.8200 | 0.6928 | 0.9365 | 0.7466 | 0.8435 | 0.6876 |
-| CLR | kNN | Random (Repeated CV) | 0.8168 | 0.6614 | 0.8559 | 0.6226 | 0.8286 | 0.6578 |
-| CLR | SVM RBF | Random (Repeated CV) | 0.8013 | 0.6782 | 0.9313 | 0.8049 | 0.8314 | 0.6645 |
-| CLR | Gradient Boosting | Random (Repeated CV) | 0.7881 | 0.6078 | 0.8920 | 0.7499 | 0.8024 | 0.6053 |
-| CLR | SVM linear | Random (Repeated CV) | 0.7540 | 0.6006 | 0.8946 | 0.7029 | 0.7893 | 0.5821 |
-| CLR | Dummy (maioria) | Random (Repeated CV) | 0.5000 | 0.0000 | 0.4715 | 0.1768 | 0.4486 | 0.0000 |
-| CLR | LogReg | LOSO | 0.8586 | 0.6905 | 0.9613 | 0.8546 | 0.8445 | 0.6892 |
-| CLR | Extra Trees | LOSO | 0.8443 | 0.7033 | 0.9347 | 0.8386 | 0.8514 | 0.7029 |
-| CLR | LDA | LOSO | 0.8240 | 0.6938 | 0.9353 | 0.7278 | 0.8448 | 0.6901 |
-| CLR | Random Forest | LOSO | 0.8240 | 0.6938 | 0.9382 | 0.8666 | 0.8448 | 0.6901 |
-| CLR | MLP (comparador) | LOSO | 0.8240 | 0.6938 | 0.9360 | 0.7891 | 0.8448 | 0.6901 |
-| CLR | SVM RBF | LOSO | 0.8180 | 0.6644 | 0.9223 | 0.7191 | 0.8313 | 0.6629 |
-| CLR | kNN | LOSO | 0.8180 | 0.6644 | 0.8662 | 0.6637 | 0.8313 | 0.6629 |
-| CLR | Gradient Boosting | LOSO | 0.7736 | 0.5472 | 0.9004 | 0.6887 | 0.7736 | 0.5472 |
-| CLR | SVM linear | LOSO | 0.7188 | 0.5287 | 0.8808 | 0.6661 | 0.7528 | 0.5100 |
-| CLR | Dummy (maioria) | LOSO | 0.5000 | 0.0000 | 0.0000 | 0.1515 | 0.4486 | 0.0000 |
-| CLR | kNN | LOFO | 0.8646 | 0.7151 | 0.8662 | 0.6518 | 0.8573 | 0.7147 |
-| CLR | LogReg | LOFO | 0.8586 | 0.6905 | 0.9575 | 0.8266 | 0.8445 | 0.6892 |
-| CLR | Extra Trees | LOFO | 0.8503 | 0.7320 | 0.9486 | 0.8558 | 0.8651 | 0.7303 |
-| CLR | LDA | LOFO | 0.8240 | 0.6938 | 0.8694 | 0.6674 | 0.8448 | 0.6901 |
-| CLR | Random Forest | LOFO | 0.8240 | 0.6938 | 0.9379 | 0.8807 | 0.8448 | 0.6901 |
-| CLR | MLP (comparador) | LOFO | 0.8120 | 0.6372 | 0.9321 | 0.7243 | 0.8184 | 0.6369 |
-| CLR | SVM RBF | LOFO | 0.7917 | 0.6245 | 0.9353 | 0.7953 | 0.8103 | 0.6212 |
-| CLR | Gradient Boosting | LOFO | 0.7796 | 0.5712 | 0.7571 | 0.6545 | 0.7854 | 0.5709 |
-| CLR | SVM linear | LOFO | 0.7654 | 0.5835 | 0.8878 | 0.6977 | 0.7882 | 0.5776 |
-| CLR | Dummy (maioria) | LOFO | 0.5000 | 0.0000 | 0.0523 | 0.1251 | 0.4486 | 0.0000 |
+Este estudo investiga o uso de métodos de aprendizado de máquina para classificar óleos vegetais associados a espécies amazônicas e não amazônicas com base em seus perfis de ácidos graxos. A análise parte de uma questão importante para a quimiometria: os percentuais dos ácidos graxos são dados composicionais, pois suas partes estão relacionadas entre si e sujeitas a uma soma constante. Essa característica pode afetar a aplicação de métodos convencionais de análise e classificação.
 
-## Abreviações
+O banco de dados reúne **102 observações**, correspondentes a **98 espécies** e **49 famílias botânicas**. Dentre os registros, **19 foram classificados como amazônicos** e **83 como não amazônicos**. Foram consideradas **16 variáveis de ácidos graxos**. Os dados foram analisados em duas representações: os percentuais brutos e os dados transformados pela transformação *centered log-ratio* (CLR), após o tratamento dos valores não detectados.
 
-- **Bal. Accuracy:** acurácia balanceada.
-- **MCC:** coeficiente de correlação de Matthews.
-- **AUC-ROC:** área sob a curva ROC.
-- **AUC-PR:** área sob a curva precisão–revocação.
-- **F1-Macro:** média macro da medida F1.
-- **Random (Repeated CV):** validação cruzada aleatória repetida.
-- **LOSO:** *Leave-One-Species-Out*.
-- **LOFO:** *Leave-One-Family-Out*.
-- **CLR:** transformação *centered log-ratio*.
+Foram avaliados nove classificadores supervisionados e um classificador Dummy usado como referência. O desempenho foi examinado com três estratégias de validação: validação cruzada aleatória repetida, *Leave-One-Species-Out* (LOSO) e *Leave-One-Family-Out* (LOFO). As métricas incluíram acurácia balanceada, F1 macro, coeficiente de correlação de Matthews (MCC), kappa de Cohen, ROC-AUC e precisão média (AP).
+
+Em termos gerais, os resultados indicam que a transformação CLR esteve associada a maiores médias das métricas de desempenho nos três esquemas de validação. A análise também mostra que o melhor classificador depende da métrica avaliada: a regressão logística, o Random Forest, o Extra Trees e o k-NN apresentaram vantagens em diferentes combinações de métrica e validação.
+
+## Objetivo
+
+Avaliar uma estrutura quimiométrica baseada em aprendizado de máquina para discriminar óleos associados a espécies classificadas como amazônicas ou não amazônicas, utilizando seus perfis de ácidos graxos como variáveis preditoras.
+
+> A classificação adotada refere-se à categoria biogeográfica atribuída à espécie. Ela não identifica, por si só, o local de cultivo, coleta, produção ou comercialização de uma amostra específica.
+
+## Dados e variáveis
+
+| Característica | Descrição |
+|---|---|
+| Observações | 102 |
+| Espécies | 98 |
+| Famílias botânicas | 49 |
+| Variáveis preditoras | 16 ácidos graxos |
+| Classe amazônica | 19 observações (18,6%) |
+| Classe não amazônica | 83 observações (81,4%) |
+| Representações comparadas | Dados brutos e dados transformados por CLR |
+
+A unidade de análise é uma observação de óleo ou matriz vegetal. Como algumas espécies aparecem associadas a mais de uma parte da planta, o número de observações não corresponde ao número de espécies.
+
+## Fluxo metodológico
+
+1. **Compilação dos dados:** composição de ácidos graxos e metadados botânicos foram reunidos a partir de estudos publicados.
+2. **Auditoria:** foram examinados valores ausentes, duplicados, zeros e consistência das somas composicionais; discrepâncias foram comparadas com as fontes originais.
+3. **Tratamento dos valores não detectados:** os valores iguais a zero ou abaixo do limite considerado foram tratados por imputação multiplicativa.
+4. **Transformação composicional:** os dados imputados e fechados foram transformados por CLR.
+5. **Padronização:** o escalonamento foi integrado aos *pipelines* para ser ajustado somente nos dados de treinamento de cada partição.
+6. **Treinamento e seleção:** os hiperparâmetros foram selecionados por busca em grade, usando acurácia balanceada como critério.
+7. **Validação:** os modelos foram avaliados por validação aleatória repetida, LOSO e LOFO.
+8. **Avaliação:** o desempenho foi descrito por seis métricas complementares.
+
+## Modelos avaliados
+
+O estudo comparou os seguintes classificadores:
+
+- Regressão logística (LogReg);
+- Análise discriminante linear (LDA);
+- SVM com kernel linear;
+- SVM com kernel RBF;
+- k-vizinhos mais próximos (kNN);
+- Random Forest;
+- Extra Trees;
+- Gradient Boosting;
+- Perceptron multicamadas (MLP);
+- Dummy, utilizado como referência.
+
+## Estratégias de validação
+
+| Esquema | Como funciona | Aspecto avaliado |
+|---|---|---|
+| Random (Repeated CV) | Validação cruzada estratificada com cinco partições e cinco repetições | Desempenho sob divisões aleatórias estratificadas |
+| LOSO | Uma espécie é reservada para teste em cada iteração | Generalização para espécies não incluídas no treinamento daquela iteração |
+| LOFO | Uma família botânica é reservada para teste em cada iteração | Generalização para famílias não incluídas no treinamento daquela iteração |
+
+LOSO e LOFO impõem uma separação taxonômica mais explícita entre treinamento e teste do que uma divisão aleatória. Ainda assim, não eliminam necessariamente outras fontes de dependência, como diferenças entre artigos de origem, protocolos laboratoriais ou condições experimentais.
+
+## Métricas de desempenho
+
+| Métrica | Interpretação geral |
+|---|---|
+| Acurácia balanceada | Média entre sensibilidade e especificidade; útil diante de classes desbalanceadas |
+| F1 macro | Média não ponderada do F1 calculado para cada classe |
+| MCC | Medida de associação entre as classes observadas e previstas |
+| Kappa de Cohen | Concordância entre as previsões e os rótulos observados, descontada a concordância esperada ao acaso |
+| ROC-AUC | Capacidade de ordenar as classes corretamente ao longo de diferentes limiares |
+| AP | Síntese da relação entre precisão e revocação, com foco na classe positiva |
+
+Como apenas 18,6% das observações pertencem à classe amazônica, a acurácia balanceada, o MCC e a AP ajudam a complementar a acurácia global e a evitar uma interpretação baseada apenas na classe majoritária.
+
+## Principais resultados
+
+### Efeito da transformação CLR
+
+As médias dos nove classificadores não-Dummy aumentaram após a transformação CLR em todas as métricas e nos três esquemas de validação apresentados na Tabela 2.
+
+| Métrica | Representação | Random | LOSO | LOFO |
+|---|---|---:|---:|---:|
+| Acurácia balanceada | Bruta | 0.7403 | 0.7429 | 0.7162 |
+|  | CLR | 0.8136 | 0.8115 | 0.8189 |
+| MCC | Bruta | 0.5170 | 0.5473 | 0.4829 |
+|  | CLR | 0.6673 | 0.6533 | 0.6602 |
+| ROC-AUC | Bruta | 0.8539 | 0.8692 | 0.8338 |
+|  | CLR | 0.9181 | 0.9195 | 0.8991 |
+| AP | Bruta | 0.6415 | 0.6360 | 0.6050 |
+|  | CLR | 0.7700 | 0.7571 | 0.7505 |
+| F1 macro | Bruta | 0.7494 | 0.7610 | 0.7278 |
+|  | CLR | 0.8301 | 0.8244 | 0.8288 |
+| Kappa de Cohen | Bruta | 0.5041 | 0.5282 | 0.4651 |
+|  | CLR | 0.6612 | 0.6495 | 0.6579 |
+
+**Nota:** são médias aritméticas dos nove classificadores, excluindo o Dummy. Esses valores descrevem o conjunto de modelos e não correspondem ao desempenho de um classificador individual.
+
+Os resultados são compatíveis com a utilidade da transformação CLR para a representação dos perfis composicionais neste conjunto de dados. Entretanto, as médias não substituem a comparação dos classificadores individuais nem demonstram, por si só, que as diferenças sejam estatisticamente significativas.
+
+### Desempenho dos classificadores na representação CLR
+
+Os destaques variaram conforme a métrica e o esquema de validação:
+
+- **Random:** a regressão logística obteve a maior acurácia balanceada entre os cinco modelos apresentados (**0.8420**); o Random Forest apresentou a maior AP (**0.8506**); o Extra Trees apresentou a maior ROC-AUC (**0.9504**).
+- **LOSO:** a regressão logística obteve a maior acurácia balanceada (**0.8586**) e ROC-AUC (**0.9613**); o Random Forest apresentou a maior AP (**0.8666**).
+- **LOFO:** o kNN apresentou a maior acurácia balanceada (**0.8646**); o Random Forest teve a maior AP (**0.8807**); a regressão logística obteve a maior ROC-AUC (**0.9575**).
+
+Esses resultados indicam que não há um único classificador que seja superior em todas as métricas e esquemas. A escolha do modelo depende do objetivo da aplicação e do tipo de erro que se deseja reduzir.
+
+### Resultado do Extra Trees
+
+Na Tabela 3, a acurácia balanceada média do Extra Trees na validação aleatória repetida foi **0.8350 (83,50%)**. No LOSO, foi **0.8443 (84,43%)**; no LOFO, **0.8503 (85,03%)**.
+
+Para a análise das matrizes de confusão, as probabilidades do Extra Trees nas cinco repetições da validação aleatória foram primeiro promediadas por observação e, em seguida, convertidas em classes usando o limiar de 0,5. Essa matriz resultou em uma acurácia balanceada de **0.8241 (82,41%)**.
+
+Os valores **83,50%** e **82,41%** são obtidos por procedimentos distintos:
+
+- **83,50%:** média das acurácias balanceadas calculadas separadamente nas cinco repetições;
+- **82,41%:** acurácia balanceada calculada após a média das probabilidades e a classificação final de cada observação.
+
+Portanto, eles não devem ser apresentados como se fossem a mesma estimativa.
+
+## Análise das matrizes de confusão do Extra Trees
+
+As matrizes mostram desempenho global elevado, mas com diferença entre a capacidade de reconhecer cada classe.
+
+| Esquema | Amazônicos corretamente classificados | Não amazônicos corretamente classificados | Sensibilidade amazônica | Especificidade não amazônica | Acurácia balanceada da matriz |
+|---|---:|---:|---:|---:|---:|
+| Validação aleatória | 13/19 | 80/83 | 68,42% | 96,39% | 82,41% |
+| LOSO | 14/19 | 79/83 | 73,68% | 95,18% | 84,43% |
+| LOFO | 14/19 | 80/83 | 73,68% | 96,39% | 85,04% |
+
+O Extra Trees reconheceu melhor os óleos não amazônicos do que os amazônicos. Na validação aleatória, por exemplo, foram classificados corretamente 80 dos 83 registros não amazônicos, mas apenas 13 dos 19 registros amazônicos. Isso evidencia que a acurácia global deve ser interpretada em conjunto com métricas por classe, sobretudo diante do desbalanceamento dos dados.
+
+## Interpretação geral
+
+Os resultados sugerem que:
+
+1. **Os perfis de ácidos graxos contêm informação discriminante** para as categorias biogeográficas definidas no conjunto.
+2. **A representação CLR esteve associada a melhores médias** das métricas nos três esquemas de validação.
+3. **O desempenho depende do algoritmo e da métrica:** regressão logística, Random Forest, Extra Trees e kNN destacaram-se em diferentes aspectos.
+4. **A classe amazônica permanece mais difícil de identificar**, apesar da elevada especificidade para a classe não amazônica.
+5. **LOSO e LOFO oferecem avaliações mais exigentes de generalização taxonômica**, mas não substituem uma validação externa com amostras independentes.
+
+## Limitações e pontos de atenção
+
+- **Desbalanceamento entre classes:** há 19 observações amazônicas frente a 83 não amazônicas. Isso limita a quantidade de exemplos disponíveis para aprender a classe minoritária.
+- **Cobertura de espécies:** os resultados dependem das espécies, famílias e matrizes incluídas na compilação.
+- **Heterogeneidade das fontes:** estudos distintos podem utilizar condições analíticas, extração e reporte diferentes.
+- **Valores não detectados:** a imputação de valores abaixo do limite de detecção pode influenciar as razões entre componentes e, consequentemente, a transformação CLR. Análises de sensibilidade a diferentes métodos de tratamento são recomendáveis.
+- **Validação interna:** LOSO e LOFO testam a generalização entre grupos taxonômicos no conjunto disponível, mas não constituem validação externa com dados independentes.
+- **Interpretação da origem:** a classe representa uma categoria biogeográfica atribuída à espécie, não a procedência geográfica de um lote comercial.
+- **Incerteza estatística:** os resultados são apresentados principalmente de forma descritiva. Sem estimativas de incerteza e testes pareados apropriados, não se deve afirmar que as diferenças entre modelos ou representações são estatisticamente significativas.
+
+## Conclusão
+
+O estudo propõe uma estrutura quimiométrica para classificar óleos vegetais a partir de perfis de ácidos graxos, comparando dados brutos e dados transformados por CLR e avaliando diferentes classificadores em três esquemas de validação. Os resultados indicam que a CLR pode favorecer o desempenho médio dos modelos e que os perfis analisados contêm informação útil para discriminar as categorias biogeográficas investigadas.
+
+O Extra Trees apresentou resultados competitivos nos três esquemas, mas sua análise por classe revelou maior capacidade de reconhecimento dos óleos não amazônicos do que dos amazônicos. Assim, os achados apoiam o potencial da abordagem para estudos de classificação, mas não demonstram, isoladamente, autenticação da origem geográfica de óleos comerciais. A ampliação da base, a padronização analítica e a validação com amostras independentes são passos necessários para avaliar aplicações futuras.
+
+
+## Referência relacionada
+
+Pedroza, W. O., Lima, E. S., Costa, D. S., Conrado, E. C. A., & Florindo, C. C. F. (2026). *Aprendizado de Máquina Aplicado à Análise Composicional e à Previsão de Propriedades Físico-Químicas de Óleos e Gorduras Vegetais*. **Revista Tópicos, 4**(40), 1–23. [https://doi.org/10.70773/revistatopicos/795956386](https://doi.org/10.70773/revistatopicos/795956386)
